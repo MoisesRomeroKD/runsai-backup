@@ -1,0 +1,4 @@
+---
+const { items } = Astro.props;
+---
+<div class="cards-row">{items.map((title) => <div class="doc-card"><h5>{title}</h5><a class="card-button" href="#">Descargar</a></div>)}</div>

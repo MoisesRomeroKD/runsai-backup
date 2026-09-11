@@ -1,0 +1,12 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Breadcrumb from '../components/content/Breadcrumb.astro';
+import BankCard from '../components/content/BankCard.astro';
+const registro = [['Venezuela','0102-0552-21-0000019855'],['Digital de los Trabajadores','0175-0044-99-0070392321'],['Agrícola','0166-0101-21-1011045691'],['Tesoro','0163-0903-61-90-33003375']];
+const permisos = [['Venezuela','0102-0552-21-0000020116'],['Digital de los Trabajadores','0175-0044-98-0070392361'],['Agrícola','0166-0101-21-1011045717'],['Tesoro','0163-0903-61-90-33000466']];
+const autorizaciones = [['Venezuela','0102-0552-21-0000020844'],['Digital de los Trabajadores','0175-0044-96-0070392362'],['Agrícola','0166-0101-21-1011045726'],['Tesoro','0163-0903-61-90-33003377']];
+---
+<Layout><Breadcrumb title="Cuenta Bancaria" /><div class="container tabs-wrap">
+  <div class="row"><div class="col-half"><BankCard title="Registro" rows={registro} /></div><div class="col-half"><BankCard title="Permisos" rows={permisos} /></div></div>
+  <div class="row" style="justify-content:center;"><div class="col-half" style="max-width:600px;"><BankCard title="Autorizaciones" rows={autorizaciones} /></div></div>
+</div></Layout>
