@@ -1,0 +1,82 @@
+<div class="access-notice-overlay" data-access-notice-container>
+  <section
+    class="access-notice"
+    id="access-notice-panel"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="access-notice-title"
+    aria-describedby="access-notice-description"
+    tabindex="-1"
+    data-access-notice
+  >
+    <header class="access-notice-header">
+      <div class="access-notice-label">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M12 3 20 6v5c0 5-3.4 8.4-8 10-4.6-1.6-8-5-8-10V6l8-3Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M12 8v5m0 3h.01" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+        </svg>
+        <span>ACCESO RESTRINGIDO</span>
+      </div>
+      <button class="access-notice-close" type="button" aria-label="Cerrar aviso importante" data-access-notice-close>
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+        </svg>
+      </button>
+    </header>
+
+    <div class="access-notice-content">
+      <div class="access-notice-title">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M12 3 22 20H2L12 3Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M12 9v5m0 3h.01" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+        </svg>
+        <h2 id="access-notice-title">AVISO IMPORTANTE</h2>
+      </div>
+
+      <p class="access-notice-worker" id="access-notice-description">Este sitio web es de uso exclusivo para los trabajadores del RUNSAI y cuenta con la autorización de la Coordinadora.</p>
+      <p class="access-notice-intro">Si usted es un usuario externo, puede consultar los canales oficiales del RUNSAI y del INSAI mediante los siguientes enlaces o buscándolos directamente en Google. Asegúrese de verificar que se trate de los sitios institucionales oficiales.</p>
+
+      <div class="access-notice-links">
+        <a class="access-notice-link" href="http://runsai.insai.gob.ve/" target="_blank" rel="noopener noreferrer">
+          <span class="access-notice-link-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" focusable="false">
+              <circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.6" />
+              <path d="M3.8 12h16.4M12 3.5a13 13 0 0 1 0 17M12 3.5a13 13 0 0 0 0 17" fill="none" stroke="currentColor" stroke-width="1.4" />
+            </svg>
+          </span>
+          <span class="access-notice-link-copy">
+            <strong>Portal oficial del RUNSAI</strong>
+            <span>Trámites y consultas en línea.</span>
+            <span class="access-notice-link-address">http://runsai.insai.gob.ve/</span>
+          </span>
+          <svg class="access-notice-link-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </a>
+
+        <a class="access-notice-link" href="https://www.insai.gob.ve/" target="_blank" rel="noopener noreferrer">
+          <span class="access-notice-link-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" focusable="false">
+              <path d="M4 20V8l8-4 8 4v12M2.5 20h19M8 10v2m4-2v2m4-2v2M8 15v2m4-2v2m4-2v2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </span>
+          <span class="access-notice-link-copy">
+            <strong>Sitio web oficial del INSAI</strong>
+            <span>Información institucional y normativas.</span>
+            <span class="access-notice-link-address">https://www.insai.gob.ve/</span>
+          </span>
+          <svg class="access-notice-link-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </a>
+      </div>
+
+      <button class="access-notice-confirm" type="button" data-access-notice-close>
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="m5 12 4.5 4.5L19 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <span>Entendido, soy trabajador autorizado.</span>
+      </button>
+    </div>
+  </section>
+</div>

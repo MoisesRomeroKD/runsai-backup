@@ -1,6 +1,7 @@
 ---
 import Topbar from '../components/layout/Topbar.astro';
 import Navbar from '../components/layout/Navbar.astro';
+import AccessNotice from '../components/layout/AccessNotice.astro';
 import Footer from '../components/layout/Footer.astro';
 import '../styles/global.css';
 
@@ -11,13 +12,23 @@ const { title = 'INSAI - RUNSAI' } = Astro.props;
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script is:inline>
+      const savedTheme = localStorage.getItem('runsai-theme');
+      const systemTheme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.dataset.theme = savedTheme === 'dark' || savedTheme === 'light' ? savedTheme : systemTheme;
+    </script>
     <title>{title}</title>
   </head>
   <body>
-    <Topbar />
-    <Navbar />
-    <main><slot /></main>
+    <header class="site-header">
+      <Topbar />
+      <Navbar />
+    </header>
+    <main>
+      <slot />
+    </main>
     <Footer />
+    <AccessNotice />
     <script is:inline src="/scripts/site.js"></script>
   </body>
 </html>

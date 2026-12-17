@@ -1,7 +1,16 @@
-<nav class="navbar" data-navbar aria-label="Navegación principal">
-  <a href="/">Home</a>
-  <a href="/quienes-somos">Quiénes Somos</a>
-  <a href="/servicios">Servicios</a>
-  <a href="/cuentas-bancarias">Cuenta Bancaria</a>
-  <a href="/contacto">Contacto</a>
-</nav>
+---
+const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
+---
+<div class="navbar-wrap">
+  <button class="mobile-toggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="primary-navigation" data-mobile-toggle>☰</button>
+  <nav class="navbar" id="primary-navigation" data-navbar aria-label="Navegación principal">
+    <a href="/" aria-current={currentPath === '/' ? 'page' : undefined}>Home</a>
+    <a href="/servicios" aria-current={currentPath === '/servicios' ? 'page' : undefined}>Servicios</a>
+    <a href="/cuentas-bancarias" aria-current={currentPath === '/cuentas-bancarias' ? 'page' : undefined}>Cuenta Bancaria</a>
+    <a href="/contacto" aria-current={currentPath === '/contacto' ? 'page' : undefined}>Contacto</a>
+  </nav>
+  <button class="theme-toggle" type="button" aria-label="Cambiar tema" aria-pressed="false" data-theme-toggle>
+    <span class="theme-icon-sun" aria-hidden="true">☀</span>
+    <span class="theme-icon-moon" aria-hidden="true">☾</span>
+  </button>
+</div>

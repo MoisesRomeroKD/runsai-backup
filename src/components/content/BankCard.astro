@@ -3,8 +3,10 @@ const { title, rows } = Astro.props;
 ---
 <div class="bank-card">
   <div class="bank-header">{title}</div>
-  <table>
-    <tr><td><b>Banco</b></td><td><b>Cuenta</b></td></tr>
-    {rows.map(([bank, account]) => <tr><td>{bank}</td><td>{account}</td></tr>)}
-  </table>
+  <div class="bank-table-wrap">
+    <table>
+      <tr><td><b>Banco</b></td><td><b>Cuenta</b></td></tr>
+      {rows.map(([bank, account]) => <tr><td>{bank}</td><td>{account}</td></tr>)}
+    </table>
+  </div>
 </div>

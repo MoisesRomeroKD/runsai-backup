@@ -4,6 +4,8 @@ import Breadcrumb from '../components/content/Breadcrumb.astro';
 import ServiceSidebar from '../components/content/ServiceSidebar.astro';
 import AccordionItem from '../components/content/AccordionItem.astro';
 import DocumentList from '../components/content/DocumentList.astro';
+import ServiceRequirement from '../components/content/ServiceRequirement.astro';
+import { livestockRegistrations, livestockRenewals, modificationServices } from '../data/serviceDocuments.js';
 
 const agricultural = [
   ['REGISTRO DE PLAGUICIDAS QUÍMICOS DE USO AGRÍCOLA', ['Requisitos para el Registro de Plaguicidas Químicos de Uso Agrícola', 'Descripción de Etiqueta de Tres Sectores para Plaguicidas de Uso Agrícola', 'Modelo de Etiqueta de Tres Sectores para Plaguicidas de Uso Agrícola', 'Descripción de Etiqueta de Dos Sectores para Plaguicidas de Uso Agrícola', 'Modelo de Etiqueta de Dos Sectores para Plaguicidas de Uso Agrícola', 'Descripción de Etiqueta de Un Sector para Envases Pequeños para Plaguicidas de Uso Agrícola', 'Modelo de Etiqueta de Un Sector para Envases Pequeños para Plaguicidas de Uso Agrícola', 'Modelo de Hoja Informativa Adjunta para Plaguicidas de Uso Agrícola']],
@@ -26,18 +28,160 @@ const organic = [
 ];
 const renewal = ['RENOVACIÓN DE REGISTRO DE PLAGUICIDAS QUÍMICOS DE USO AGRÍCOLA', 'RENOVACIÓN DE REGISTRO DE PLAGUICIDAS QUÍMICOS DE USO DOMÉSTICO', 'RENOVACIÓN DE REGISTRO DE PLAGUICIDAS QUÍMICOS DE USO SALUD PÚBLICA', 'RENOVACIÓN DE REGISTRO DE PLAGUICIDAS QUÍMICOS DE USO INDUSTRIAL', 'RENOVACIÓN DE REGISTRO DE MATERIAS PRIMAS PARA PLAGUICIDAS QUÍMICOS DE USO AGRÍCOLA', 'RENOVACIÓN DE REGISTRO DE MATERIAS PRIMAS PARA PLAGUICIDAS QUÍMICOS DE USO DOMÉSTICO', 'RENOVACIÓN DE REGISTRO DE MATERIAS PRIMAS PARA PLAGUICIDAS QUÍMICOS DE USO INDUSTRIAL', 'RENOVACIÓN DE REGISTRO DE MATERIAS PRIMAS PARA PLAGUICIDAS QUÍMICOS DE USO SALUD PÚBLICA', 'RENOVACIÓN DE REGISTRO DE FERTILIZANTES QUÍMICOS'];
 ---
-<Layout><Breadcrumb title="Servicios" /><div class="container tabs-wrap"><div class="servicios-layout"><ServiceSidebar /><div class="servicios-content">
+<Layout><Breadcrumb title="Servicios" /><div class="container tabs-wrap">
+  <section class="service-search" role="search" aria-label="Buscar servicios">
+    <label class="service-search-label" for="service-search-input">Buscar servicios</label>
+    <p class="service-search-help" id="service-search-help">Busca por nombre, tipo de trámite, requisitos o recaudos.</p>
+    <div class="service-search-controls">
+      <input
+        id="service-search-input"
+        type="search"
+        placeholder="Nombre del servicio, trámite o recaudo"
+        autocomplete="off"
+        aria-controls="servicios-search-results"
+        aria-describedby="service-search-help service-search-status"
+      />
+      <button class="service-search-clear" id="service-search-clear" type="button" hidden>Limpiar búsqueda</button>
+    </div>
+    <p class="service-search-status" id="service-search-status" role="status" aria-live="polite"></p>
+    <p class="service-search-empty-message" id="service-search-empty" role="status" aria-live="polite" hidden>No se encontraron servicios</p>
+  </section>
+  <div class="servicios-layout"><ServiceSidebar /><div class="servicios-content" id="servicios-search-results">
   <div class="servicio-panel active" id="serv-registro"><div class="accordion-group" id="accGroup1">
     <div class="acc-item"><button class="acc-header open" data-target="body-8">REGISTRO DE PRODUCTOS DE INSUMOS AGRÍCOLAS</button><div class="acc-body open" id="body-8"><div class="nested-acc">{agricultural.map(([title, cards], index) => <div class="acc-item"><button class="acc-header" data-target={`body-8-${index + 1}`}>{title}</button><div class="acc-body" id={`body-8-${index + 1}`}><DocumentList items={cards} /></div></div>)}</div></div></div>
-    <AccordionItem title="REGISTRO DE PRODUCTOS DE INSUMOS PECUARIOS" id="body-1" />
+    <AccordionItem title="REGISTRO DE PRODUCTOS E INSUMOS PECUARIOS" id="body-1">
+      <div class="nested-acc">{livestockRegistrations.map((service, index) => <ServiceRequirement service={service} id={`livestock-registration-${index + 1}`} />)}</div>
+    </AccordionItem>
     <div class="acc-item"><button class="acc-header" data-target="body-2">REGISTRO DE PRODUCTOS DE INSUMOS AGROECOLÓGICOS U ORGÁNICOS</button><div class="acc-body" id="body-2"><div class="nested-acc">{organic.map(([title, cards], index) => <div class="acc-item"><button class="acc-header" data-target={`body-2-${index + 1}`}>{title}</button><div class="acc-body" id={`body-2-${index + 1}`}><DocumentList items={cards} /></div></div>)}</div></div></div>
     <AccordionItem title="REGISTRO DE PRODUCTOS DE INSUMOS AGROECOLÓGICOS U ORGÁNICOS - PECUARIO" id="body-3" />
   </div></div>
   <div class="servicio-panel" id="serv-renovacion"><div class="accordion-group" id="accGroup2">
-    <div class="acc-item"><button class="acc-header" data-target="body-10">RENOVACIÓN DE REGISTROS DE PRODUCTOS DE INSUMOS AGRÍCOLAS</button><div class="acc-body" id="body-10"><div class="nested-acc">{renewal.map((title, index) => <div class="acc-item"><button class="acc-header" data-target={`body-10-${index + 1}`}>{title}</button><div class="acc-body" id={`body-10-${index + 1}`}>{index === 8 ? <p style="padding:8px;color:#888;font-size:.85rem;">Sin recaudos publicados.</p> : <DocumentList items={['Renovación de Registro Nacional de ' + (index < 4 ? 'Plaguicidas Químicos' : 'Materias Primas para Plaguicidas Químicos')]} />}</div></div>)}</div></div></div>
-    <AccordionItem title="RENOVACIÓN DE REGISTROS DE PRODUCTOS DE INSUMOS PECUARIOS" id="body-9" /><AccordionItem title="RENOVACIÓN DE REGISTRO DE PRODUCTOS DE INSUMOS AGROECOLÓGICOS U ORGÁNICOS" id="body-4" /><AccordionItem title="RENOVACIÓN DE REGISTRO DE PRODUCTOS DE INSUMOS AGROECOLÓGICOS U ORGÁNICOS - PECUARIO" id="body-5" />
+    <div class="acc-item"><button class="acc-header" data-target="body-10">RENOVACIÓN DE REGISTROS DE PRODUCTOS DE INSUMOS AGRÍCOLAS</button><div class="acc-body" id="body-10"><div class="nested-acc">{renewal.map((title, index) => <div class="acc-item"><button class="acc-header" data-target={`body-10-${index + 1}`}>{title}</button><div class="acc-body" id={`body-10-${index + 1}`}>{index === 8 ? <p class="empty-requirements">Sin recaudos publicados.</p> : <DocumentList items={['Renovación de Registro Nacional de ' + (index < 4 ? 'Plaguicidas Químicos' : 'Materias Primas para Plaguicidas Químicos')]} />}</div></div>)}</div></div></div>
+    <AccordionItem title="RENOVACIÓN DE REGISTROS DE PRODUCTOS E INSUMOS PECUARIOS" id="body-9">
+      <div class="nested-acc">{livestockRenewals.map((service, index) => <ServiceRequirement service={service} id={`livestock-renewal-${index + 1}`} />)}</div>
+    </AccordionItem>
+    <AccordionItem title="RENOVACIÓN DE REGISTRO DE PRODUCTOS DE INSUMOS AGROECOLÓGICOS U ORGÁNICOS" id="body-4" /><AccordionItem title="RENOVACIÓN DE REGISTRO DE PRODUCTOS DE INSUMOS AGROECOLÓGICOS U ORGÁNICOS - PECUARIO" id="body-5" />
   </div></div>
   <div class="servicio-panel" id="serv-importacion"><div class="accordion-group" id="accGroup3"><AccordionItem title="PERMISOS DE IMPORTACIÓN DE INSUMOS AGRÍCOLAS" id="body-11" /><AccordionItem title="PERMISOS DE IMPORTACIÓN DE INSUMOS PECUARIOS" id="body-12" /><AccordionItem title="PERMISO DE IMPORTACIÓN DE INSUMOS AGROECOLÓGICOS U ORGÁNICOS" id="body-6" /><AccordionItem title="PERMISO DE IMPORTACIÓN DE INSUMOS AGROECOLÓGICOS U ORGÁNICOS - PECUARIO" id="body-7" /></div></div>
   <div class="servicio-panel" id="serv-exportacion"><div class="accordion-group" id="accGroup4"><AccordionItem title="PERMISOS DE EXPORTACIÓN DE INSUMOS AGRÍCOLAS" id="body-13" /><AccordionItem title="PERMISO DE EXPORTACIÓN DE INSUMOS PECUARIO" id="body-14" /><AccordionItem title="PERMISO DE EXPORTACIÓN DE INSUMOS AGROECOLÓGICOS U ORGÁNICOS" id="body-15" /><AccordionItem title="PERMISO DE EXPORTACIÓN DE INSUMOS AGROECOLÓGICOS U ORGÁNICOS - PECUARIO" id="body-16" /></div></div>
-  <div class="servicio-panel" id="serv-autorizacion"><div class="accordion-group" id="accGroup5"><div class="acc-item"><button class="acc-header" data-target="body-18">AUTORIZACIÓN DE CESIÓN, VENTA O TRASPASO DE REGISTROS DE PRODUCTOS</button><div class="acc-body" id="body-18"><DocumentList items={['Autorización de Cesión, Venta o Traspaso de Registro de Producto']} /></div></div></div></div>
+  <div class="servicio-panel" id="serv-autorizacion"><div class="accordion-group" id="accGroup5">
+    <AccordionItem title="SERVICIOS DE OFICIOS POR MODIFICACIÓN DEL REGISTRO ORIGINAL" id="body-18">
+      <div class="nested-acc">{modificationServices.map((service, index) => <ServiceRequirement service={service} id={`modification-service-${index + 1}`} />)}</div>
+    </AccordionItem>
+  </div></div>
 </div></div></div></Layout>
+
+<style>
+  .service-search {
+    margin-bottom: 24px;
+    padding: 18px;
+    border: 1px solid var(--surface-border);
+    border-radius: 10px;
+    background: var(--surface-bg);
+    color: var(--text-primary);
+  }
+
+  .service-search-label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 700;
+  }
+
+  .service-search-help,
+  .service-search-status,
+  .service-search-empty-message {
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: 0.875rem;
+    line-height: 1.5;
+  }
+
+  .service-search-help {
+    margin-bottom: 12px;
+  }
+
+  .service-search-controls {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 10px;
+  }
+
+  .service-search-controls input {
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+    padding: 9px 12px;
+    border: 1px solid var(--borde);
+    border-radius: 6px;
+    background: var(--surface-bg);
+    color: var(--text-primary);
+    font: inherit;
+  }
+
+  .service-search-controls input:focus-visible {
+    outline: 2px solid var(--heading-accent);
+    outline-offset: 2px;
+  }
+
+  .service-search-clear {
+    min-height: 44px;
+    padding: 8px 14px;
+    border: 0;
+    border-radius: 6px;
+    background: var(--rojo);
+    color: #fff;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .service-search-clear:hover,
+  .service-search-clear:focus-visible {
+    background: var(--rojo-hover);
+  }
+
+  .service-search-clear:focus-visible {
+    outline: 2px solid var(--heading-accent);
+    outline-offset: 2px;
+  }
+
+  .service-search-status,
+  .service-search-empty-message {
+    margin-top: 10px;
+  }
+
+  .service-search-empty-message {
+    color: var(--heading-accent);
+    font-weight: 700;
+  }
+
+  :global(.servicios-content [hidden]) {
+    display: none !important;
+  }
+
+  .accordion-group.service-search-empty {
+    display: none;
+  }
+
+  .servicio-panel.service-search-filtered {
+    display: none !important;
+  }
+
+  .servicio-panel.service-search-filtered.service-search-visible {
+    display: block !important;
+  }
+
+  @media (max-width: 520px) {
+    .service-search {
+      padding: 14px;
+    }
+
+    .service-search-controls {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>
+
+<script>
+  import '../scripts/serviceSearch.js';
+</script>
